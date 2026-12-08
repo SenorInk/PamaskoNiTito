@@ -1,0 +1,539 @@
+
+/* ==========================================
+   THE MONEY ROULETTE
+   COMPLETE UPDATED CSS
+========================================== */
+
+
+/* ==========================================
+   1. RESET
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+
+    background: linear-gradient(
+        180deg,
+        #1a0b2e 0%,
+        #0f051d 55%,
+        #05010a 100%
+    );
+
+    font-family: Arial, Helvetica, sans-serif;
+    color: #ffffff;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow-x: hidden;
+}
+
+
+/* ==========================================
+   2. MAIN GAME CONTAINER
+========================================== */
+
+.game-container {
+    width: 100%;
+    max-width: 950px;
+    min-height: 100vh;
+
+    padding: 35px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+
+/* ==========================================
+   3. HEADER
+========================================== */
+
+header {
+    margin-bottom: 0;
+}
+
+header h1 {
+    color: #ffd700;
+
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 900;
+
+    margin-bottom: 10px;
+
+    text-shadow:
+        0 2px 8px rgba(255, 215, 0, 0.2);
+}
+
+header p {
+    color: #b0bec5;
+
+    font-size: 16px;
+    letter-spacing: 0.3px;
+}
+
+
+/* ==========================================
+   4. ROULETTE CONTAINER
+========================================== */
+
+.roulette-container {
+    position: relative;
+
+    width: min(560px, 92vw);
+    aspect-ratio: 1 / 1;
+
+    margin: 45px 0 25px;
+}
+
+
+/* ==========================================
+   5. GOLD OUTER BORDER
+========================================== */
+
+.wheel-border {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 9px;
+
+    background: #ffd700;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 15px rgba(255, 215, 0, 0.65),
+        0 0 35px rgba(255, 215, 0, 0.25),
+        0 10px 35px rgba(0, 0, 0, 0.5);
+}
+
+
+/* ==========================================
+   6. ACTUAL WHEEL
+========================================== */
+
+.wheel {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    background: #333333;
+
+    transform: rotate(0deg);
+    will-change: transform;
+}
+
+
+/* ==========================================
+   7. CANVAS
+========================================== */
+
+.wheel canvas {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+}
+
+
+/* ==========================================
+   8. POINTER
+========================================== */
+
+.pointer {
+    position: absolute;
+
+    top: -12px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 0;
+    height: 0;
+
+    border-left: 22px solid transparent;
+    border-right: 22px solid transparent;
+    border-top: 40px solid #ffd700;
+
+    z-index: 5;
+
+    filter:
+        drop-shadow(0 3px 3px rgba(0, 0, 0, 0.7));
+}
+
+
+/* ==========================================
+   9. CENTER IMAGE SPIN BUTTON
+========================================== */
+
+.center-hub {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 110px;
+    height: 110px;
+
+    transform: translate(-50%, -50%);
+
+    padding: 0;
+
+    background: #ffffff;
+
+    border: 5px solid #ffd700;
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    z-index: 10;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.5),
+        0 0 15px rgba(255, 215, 0, 0.6);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.center-hub img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+
+/* HOVER EFFECT */
+
+.center-hub:hover:not(:disabled) {
+    transform: translate(-50%, -50%) scale(1.08);
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.6),
+        0 0 25px rgba(255, 215, 0, 0.9);
+}
+
+
+/* CLICK EFFECT */
+
+.center-hub:active:not(:disabled) {
+    transform: translate(-50%, -50%) scale(0.95);
+}
+
+
+/* DISABLED WHILE SPINNING */
+
+.center-hub:disabled {
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+
+/* ==========================================
+   10. RESULT MESSAGE
+========================================== */
+
+.result-message {
+    margin-top: 10px;
+
+    color: #b0bec5;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    min-height: 22px;
+}
+
+
+/* ==========================================
+   11. WINNING MODAL
+========================================== */
+
+.modal-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.8);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 100;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+
+/* MODAL CONTENT */
+
+.modal {
+    width: 100%;
+    max-width: 380px;
+
+    padding: 35px 25px;
+
+    border-radius: 22px;
+
+    background: #fff9c4;
+    color: #1a0b2e;
+
+    text-align: center;
+
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.5);
+
+    animation: popUp 0.35s ease;
+}
+
+.modal h2 {
+    font-size: 27px;
+    font-weight: 900;
+
+    margin-bottom: 22px;
+}
+
+.winning-text {
+    color: #2e7d32;
+
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.confetti {
+    margin: 22px 0;
+
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+
+/* MODAL BUTTON */
+
+.modal button {
+    width: 100%;
+
+    padding: 16px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #43a047;
+    color: #ffffff;
+
+    font-size: 19px;
+    font-weight: 900;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.modal button:hover {
+    background: #2e7d32;
+    transform: scale(1.02);
+}
+
+
+/* ==========================================
+   12. MODAL ANIMATION
+========================================== */
+
+@keyframes popUp {
+
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* ==========================================
+   13. TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 768px) {
+
+    .game-container {
+        padding: 25px 15px;
+    }
+
+    .roulette-container {
+        width: min(500px, 92vw);
+    }
+
+}
+
+
+/* ==========================================
+   14. MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 480px) {
+
+    .game-container {
+        padding: 25px 12px;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    .roulette-container {
+        width: 94vw;
+        margin: 35px 0 25px;
+    }
+
+    .wheel-border {
+        padding: 7px;
+    }
+
+    .center-hub {
+        width: 82px;
+        height: 82px;
+    }
+
+    .pointer {
+        border-left-width: 17px;
+        border-right-width: 17px;
+        border-top-width: 32px;
+    }
+
+    .result-message {
+        font-size: 14px;
+    }
+
+    .modal {
+        padding: 30px 20px;
+    }
+
+}
+
+
+/* ==========================================
+   15. SMALL MOBILE DEVICES
+========================================== */
+
+@media (max-width: 350px) {
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .roulette-container {
+        width: 92vw;
+    }
+
+    .center-hub {
+        width: 70px;
+        height: 70px;
+    }
+
+}
+
+
+/* ==========================================
+   16. SHORT SCREEN SUPPORT
+========================================== */
+
+@media (max-height: 650px) and (min-width: 481px) {
+
+    .game-container {
+        padding: 20px;
+    }
+
+    .roulette-container {
+        width: min(460px, 65vh);
+        margin: 20px 0;
+    }
+
+}
+
+
+/* ==========================================
+   17. WINNING MODAL
+========================================== */
+
+
+/* WINNING BANKNOTE IMAGE */
+
+.winning-image {
+    display: block;
+
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+
+    margin: 20px auto;
+
+    object-fit: contain;
+
+    border-radius: 10px;
+
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.25));
+}
+
+.winning-label {
+    color: #555;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-top: 10px;
+}
+
+.winning-text {
+    color: #2e7d32;
+    font-size: 30px;
+    font-weight: 900;
+}

@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TheMoneyRoulette</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <!-- HEADER -->
+        <header>
+            <h1>Pamasko ni Tito Walter</h1>
+            <p>Mananalo ka kaya?</p>
+        </header>
+
+        <!-- ROULETTE -->
+        <div class="roulette-container">
+
+            <!-- POINTER -->
+            <div class="pointer"></div>
+
+            <!-- WHEEL BORDER -->
+            <div class="wheel-border">
+
+                <!-- ACTUAL WHEEL -->
+                <div class="wheel" id="wheel">
+
+                    <canvas
+                        id="wheelCanvas"
+                        width="700"
+                        height="700">
+                    </canvas>
+
+                </div>
+
+                <!-- CENTER IMAGE SPIN BUTTON -->
+                <button
+                    class="center-hub"
+                    id="spinButton"
+                    onclick="spinWheel()"
+                    aria-label="Spin the roulette wheel"
+                    title="Click to spin">
+
+                    <img
+                        src="https://placehold.co/150x150/ffffff/1a0b2e?text=TITO"
+                        alt="Tito Walter">
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- RESULT MESSAGE -->
+        <p class="result-message" id=""></p>
+
+    </main>
+
+    <!-- WINNING MODAL -->
+    <div class="modal-overlay" id="winModal">
+
+        <div class="modal">
+
+            <h2>🎉 CONGRATS! 🎉</h2>
+
+            <p class="winning-label">PANALO KA NG</p>
+
+            <img
+                src="Pesos-img/100.jpg"
+                alt="Philippine 100 Peso Banknote"
+                class="winning-image">
+
+            <p class="winning-text">₱100 🥳</p>
+
+            <div class="confetti">
+                🎊 🎉 🎊
+            </div>
+
+            <button onclick="closeModal()">
+                Spin Ulit
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
